@@ -1,0 +1,11 @@
+## Title: VanSnitzas-SeethingFury
+## Description: Enhanced Seething Fury tracker with customizable colors and positioning. Based on BSCs-DKSeethingFury.
+## Author: VanSnitza
+## Version: 1.2.0
+## APIVersion: 101046 101047
+## DependsOn: LibAddonMenu-2.0
+## SavedVariables: VSSFSaved
+
+VSSFMenu.lua
+VSSF.lua
+VSSF.xml

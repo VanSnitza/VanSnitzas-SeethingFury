@@ -1,0 +1,21 @@
+# ESO Addon .gitignore
+
+# Saved Variables (user data)
+*.lua.bak
+SavedVariables/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# MacOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+*~
