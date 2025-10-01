@@ -49,7 +49,7 @@ local function AddSettings()
 		name = "UI Scale",
 		tooltip = "Scale of the UI element",
 		min = 0.5,
-		max = 2.0,
+		max = 5.0,
 		step = 0.1,
 		default = 1.0,	
 		getFunc = function() return VSSF.SV_ACC.UI_SIZE end,
@@ -88,15 +88,6 @@ local function AddSettings()
 		getFunc = function() return VSSF.SV_ACC.UI_SHOW_STACK end,
 		setFunc = function(value) 
 			VSSF.SV_ACC.UI_SHOW_STACK = value
-		end,
-	})
-	table.insert(optionsTable, {
-		type = "checkbox",
-		name = "Show Only in Combat",
-		tooltip = "Only show the UI element during combat",
-		getFunc = function() return VSSF.SV_ACC.UI_ONLYCOMBAT end,
-		setFunc = function(value) 
-			VSSF.SV_ACC.UI_ONLYCOMBAT = value
 		end,
 	})
 	
@@ -178,5 +169,4 @@ function VSSF:InitMenu()
     LibAddonMenu2:RegisterOptionControls(VSSF.NameSpaced, optionsTable)
 			
 	CALLBACK_MANAGER:RegisterCallback("LAM-PanelOpened", function(currentpanel) if addonpanel == currentpanel then VanSnitzasSeethingFuryUI:SetHidden(false) end end )
-	CALLBACK_MANAGER:RegisterCallback("LAM-PanelClosed", function(currentpanel) if addonpanel == currentpanel then VanSnitzasSeethingFuryUI:SetHidden(true) end end )
 end
