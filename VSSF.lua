@@ -78,8 +78,8 @@ local function OnCombatEvent(_, result, _, _, _, _, sourceName, sourceType, targ
     LS:SetText((hitValue))
     VanSnitzasSeethingFuryUI:SetHidden(false)
     local highColor = VSSF.SV_ACC.UI_COLOR_HIGH
-    LB:SetColor(highColor.r, highColor.g, highColor.b, VSSF.SV_ACC.UI_ALPHA)
-    LS:SetColor(highColor.r, highColor.g, highColor.b, VSSF.SV_ACC.UI_ALPHA)
+    LB:SetColor(highColor.r, highColor.g, highColor.b, highColor.a)
+    LS:SetColor(highColor.r, highColor.g, highColor.b, highColor.a)
     progressBar:SetFillColor(highColor.r, highColor.g, highColor.b, highColor.a)
 
     -- Start progress ring cooldown
@@ -118,8 +118,8 @@ local function UpdateUI()
         -- Warning phase: less than warning time remaining
         VanSnitzasSeethingFuryUI:SetHidden(false)
         local warningColor = VSSF.SV_ACC.UI_COLOR_WARNING
-        LB:SetColor(warningColor.r, warningColor.g, warningColor.b, VSSF.SV_ACC.UI_ALPHA)
-        LS:SetColor(warningColor.r, warningColor.g, warningColor.b, VSSF.SV_ACC.UI_ALPHA)
+        LB:SetColor(warningColor.r, warningColor.g, warningColor.b, warningColor.a)
+        LS:SetColor(warningColor.r, warningColor.g, warningColor.b, warningColor.a)
         progressBar:SetFillColor(warningColor.r, warningColor.g, warningColor.b, warningColor.a)
     end
 end
