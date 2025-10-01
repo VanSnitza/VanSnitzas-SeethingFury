@@ -146,10 +146,16 @@ function VSSF:OnMoveStop()
 end
 
 function VSSF:SetPosition()
-    if VSSF.SV_ACC.UI_LEFT ~= -250 and VSSF.SV_ACC.UI_TOP ~= 0 then
-        VanSnitzasSeethingFuryUI:ClearAnchors()
-        VanSnitzasSeethingFuryUI:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, VSSF.SV_ACC.UI_LEFT, VSSF.SV_ACC.UI_TOP)
+    if VSSF.SV_ACC.UI_LEFT == -1 or VSSF.SV_ACC.UI_TOP == -1 then
+        -- Center UI on first load
+        local screenWidth = GuiRoot:GetWidth()
+        local screenHeight = GuiRoot:GetHeight()
+        VSSF.SV_ACC.UI_LEFT = (screenWidth / 2) - 50  -- Center minus half UI width
+        VSSF.SV_ACC.UI_TOP = (screenHeight / 2) - 50 -- Center minus half UI height
     end
+    
+    VanSnitzasSeethingFuryUI:ClearAnchors()
+    VanSnitzasSeethingFuryUI:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, VSSF.SV_ACC.UI_LEFT, VSSF.SV_ACC.UI_TOP)
     VanSnitzasSeethingFuryUI:SetAlpha(VSSF.SV_ACC.UI_ALPHA)
     VanSnitzasSeethingFuryUI:SetScale(VSSF.SV_ACC.UI_SIZE)
 end
@@ -239,11 +245,11 @@ function VSSF:CheckSkillLines()
     end
 end
 local defaultSV_ACC = {
-    UI_LEFT = -250,
-    UI_TOP = 0,
+    UI_LEFT = -1,
+    UI_TOP = -1,
     UI_ALPHA = 1,
-    UI_SIZE = 1.0,
-    UI_SHOW_TIME = true,
+    UI_SIZE = 1.7,
+    UI_SHOW_TIME = false,
     UI_SHOW_STACK = true,
     UI_WARNING_TIME = 4,
     UI_COLOR_HIGH = {
